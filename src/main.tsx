@@ -255,7 +255,7 @@ function App() {
       </header>
       <main id="main-content">
         <section id="overview" className={'hero '+(intro?'intro':'')}>
-          <div className="hero-scene" aria-hidden="true"><img src={media('xianji.webp')} alt="" fetchPriority="high"/></div>
+          <div className="hero-scene" aria-hidden="true"><div className="hero-orbit"><span lang="zh">先机</span><Icon name="spark" size={27}/></div></div>
           <div className="hero-inner wrap">
             <p className="hero-kicker"><span/> LOCAL GAMEPLAY INTELLIGENCE</p>
             <h1>Every match<br/>is a <em>lesson.</em></h1>
@@ -291,7 +291,7 @@ function App() {
         </section>
         <section id="research" className="section wrap">
           <SectionTitle label="Research" title="The research archive.">Design notes, evaluation plans and open questions for a local gameplay intelligence engine.</SectionTitle>
-          <div className="research-grid"><figure className="research-image"><img src={media('research.webp')} alt="Two anime characters in a snowfall under dim blue light" loading="lazy"/></figure><div className="research-list">{research.map(item=><button key={item.name} onClick={()=>setDetail({label:item.type,title:item.name,text:item.text})}><span><small>{item.type}</small>{item.name}</span><Icon name="chevron" size={18}/></button>)}</div></div>
+          <div className="research-list">{research.map(item=><button key={item.name} onClick={()=>setDetail({label:item.type,title:item.name,text:item.text})}><span><small>{item.type}</small>{item.name}</span><Icon name="chevron" size={18}/></button>)}</div>
         </section>
         <section id="roadmap" className="section wrap roadmap">
           <SectionTitle label="Roadmap" title="The path to a local engine.">Follow the working website and the milestones proposed for the engine.</SectionTitle>
