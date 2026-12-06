@@ -30,22 +30,6 @@ flowchart LR
 
 The interactive website prototype is implemented. The bundled schematic replay illustrates how a match review could work. Engine implementation, game support, model selection, hardware requirements and benchmark results remain unverified.
 
-## Run the website locally
-
-Use Node.js 24 and npm.
-
-```sh
-npm ci
-npm run dev
-npm run build
-```
-
-## Publish on GitHub Pages
-
-The included workflow builds the site from the `main` branch. In your destination GitHub repository, enable **Settings → Pages → Source → GitHub Actions**, push this project to `main`, then follow the `github-pages` deployment. The workflow sets the source-code link automatically from the destination repository. The site's asset URLs are repository-relative. [GitHub Pages workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
-
-Before making the repository public, confirm the supplied artwork can be redistributed. The website package makes no license grant for those images.
-
 ## Contributing
 
 Open an issue with an example clip or a reproducible website problem. For proposed game packs, describe the mechanic, the observable event, and the review a player should receive. For site changes, check the production build and the affected interactions at desktop and mobile widths before opening a pull request.
