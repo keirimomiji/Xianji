@@ -26,7 +26,7 @@ function Icon({ name, size = 20 }: { name: string; size?: number }) {
 const sections = ['Overview', 'Technology', 'Intelligence', 'Research', 'Roadmap']
 const anchor = (name: string) => name.toLowerCase().replaceAll(' ', '-')
 const clock = (seconds: number) => '00:' + String(Math.floor(seconds)).padStart(2, '0')
-const sourceUrl = import.meta.env.VITE_REPOSITORY_URL as string | undefined
+const sourceUrl = (import.meta.env.VITE_REPOSITORY_URL as string | undefined) || 'https://github.com/keirimomiji/Xianji'
 const introWasSeen = () => { try { return sessionStorage.getItem('xianji-intro') !== null } catch { return false } }
 
 function Starfield() {
@@ -133,7 +133,7 @@ function Demo() {
     }
   }
   return <div className="console">
-    <div className="console-toolbar"><span className="console-label"><i/> Replay console</span></div>
+    <div className="console-toolbar"><span className="console-label"><i/> Replay console</span><span className="console-session">SESSION 001 <b>•</b> INTERACTIVE PROTOTYPE</span></div>
     <div className="console-grid">
       <div className="console-player">
         <div className="footage">
@@ -246,16 +246,18 @@ function App() {
       <main id="main-content">
         <section id="overview" className={'hero '+(intro?'intro':'')}>
           <div className="hero-scene" aria-hidden="true"><img src={media('xianji.webp')} alt="" fetchPriority="high"/></div>
+          <div className="orbital-art" aria-hidden="true"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="orbit orbit-three"/><span className="orbit-point"/><span className="orbit-caption">先机 / THE MOMENT BEFORE</span></div>
           <div className="hero-inner wrap">
             <p className="hero-kicker"><span/> LOCAL GAMEPLAY INTELLIGENCE</p>
             <h1>Every match<br/>is a <em>lesson.</em></h1>
-            <p className="hero-description">Xianji is an open-source, on-device intelligence engine that observes gameplay, understands decisions and helps players improve.</p>
-            <div className="hero-actions"><a className="btn primary" href="#demo">Explore Xianji <Icon name="spark" size={16}/></a>{source('View source code','btn ghost')}</div>
+            <p className="hero-description">Find the turning point. Understand the decision. Build your next advantage with a proposed on-device gameplay intelligence engine.</p>
+            <div className="hero-actions"><a className="btn primary" href="#demo">Enter the replay lab <Icon name="spark" size={16}/></a>{source('View source code','btn ghost')}</div>
             <a className="research-link" href="#research">Research documentation <Icon name="chevron" size={14}/></a>
           </div>
           <div className="hero-rail wrap"><span className="status"><i/> Website prototype</span><a className="scroll-link" href="#demo" aria-label="Scroll to the demo"><Icon name="chevron" size={17}/></a><span className="rail-name"><span lang="zh">先机</span> / XIANJI</span></div>
           {intro && <button className="skip-intro" onClick={finishIntro}>Skip intro</button>}
         </section>
+        <div className="principles wrap"><div><span>01 / OBSERVE</span><strong>Find the moment.</strong><p>Review the evidence behind every play.</p></div><div><span>02 / UNDERSTAND</span><strong>See another possibility.</strong><p>Explore the decisions that shape a match.</p></div><div><span>03 / EVOLVE</span><strong>Make the next one count.</strong><p>Turn reflection into a better next move.</p></div></div>
         <section id="demo" className="section wrap">
           <SectionTitle label="Replay lab" title="Read the match again.">Select an event in the simulated match to see the evidence and consider a different decision.</SectionTitle>
           <Demo/>
