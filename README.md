@@ -8,6 +8,18 @@
 
 Xianji is an on-device gameplay intelligence project. The proposed engine reviews matches locally, links its observations to game events, and offers evidence-based coaching.
 
+## What would Xianji help you improve?
+
+Xianji is a proposed post-match coach for reviewing recorded gameplay on your own device. You would import a recording or supported replay and receive feedback tied to specific moments, with an explanation of the visible evidence, a possible alternative, and one decision to practise next time.
+
+- **Positioning:** spot exposed crossings or flanks and consider routes that use terrain for cover.
+- **Timing and awareness:** revisit what was visible before a push or peek and consider when to pause and scan.
+- **Retreat planning:** check whether a position leaves a safe route back to cover.
+
+For example, at **00:09** in the simulated replay, a vehicle crosses an eastern contact’s line of sight. The preset feedback suggests a longer western approach under cover. The practice goal is to identify cover and an exit before crossing open ground—not a promise that an alternate move would win the match.
+
+**Available today:** an interactive, scripted website demo with preset feedback. It cannot yet import or analyse your matches. Engine implementation, supported games, accuracy, hardware requirements, and player improvement are unverified. The planned review happens after play, and visible footage cannot reliably establish player intent or hidden information.
+
 ## Project philosophy
 
 - **Keep recordings local.** The proposed engine bundles its inference runtime and processes footage after gameplay.

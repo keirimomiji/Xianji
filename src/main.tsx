@@ -250,14 +250,26 @@ function App() {
           <div className="hero-inner wrap">
             <p className="hero-kicker"><span/> LOCAL GAMEPLAY INTELLIGENCE</p>
             <h1>Every match<br/>is a <em>lesson.</em></h1>
-            <p className="hero-description">Find the turning point. Understand the decision. Build your next advantage with a proposed on-device gameplay intelligence engine.</p>
+            <p className="hero-description">Xianji is a proposed post-match coach that reviews your recorded gameplay on your own device. Its goal: help you choose safer positions, time your moves, and plan a retreat—with feedback linked to specific replay moments.</p>
             <div className="hero-actions"><a className="btn primary" href="#demo">Enter the replay lab <Icon name="spark" size={16}/></a>{source('View source code','btn ghost')}</div>
-            <a className="research-link" href="#research">Research documentation <Icon name="chevron" size={14}/></a>
+            <a className="research-link" href="#what-it-does">What would Xianji help me improve? <Icon name="chevron" size={14}/></a>
           </div>
           <div className="hero-rail wrap"><span className="status"><i/> Website prototype</span><a className="scroll-link" href="#demo" aria-label="Scroll to the demo"><Icon name="chevron" size={17}/></a><span className="rail-name"><span lang="zh">先机</span> / XIANJI</span></div>
           {intro && <button className="skip-intro" onClick={finishIntro}>Skip intro</button>}
         </section>
-        <div className="principles wrap"><div><span>01 / OBSERVE</span><strong>Find the moment.</strong><p>Review the evidence behind every play.</p></div><div><span>02 / UNDERSTAND</span><strong>See another possibility.</strong><p>Explore the decisions that shape a match.</p></div><div><span>03 / EVOLVE</span><strong>Make the next one count.</strong><p>Turn reflection into a better next move.</p></div></div>
+        <section id="what-it-does" className="section wrap explainer" aria-labelledby="explainer-title">
+          <header className="section-heading"><p className="eyebrow">What Xianji does / planned experience</p><h2 id="explainer-title">Know what to change.<br/>And why it matters.</h2><p className="lede">After a match, you would import a recording or supported replay. Xianji would look for moments where your positioning, timing, or route choice created a risk, then suggest a specific decision to practise next time.</p></header>
+          <div className="learning-grid">
+            <article className="panel learning-card"><Icon name="capture"/><p className="eyebrow">01 / Positioning</p><h3>Where should I move?</h3><p>Review when you leave cover, expose your flank, or cross an opponent’s line of sight.</p><p className="practice"><strong>What to practise</strong>Choose a route that keeps terrain between you and a visible threat, even if it takes longer.</p></article>
+            <article className="panel learning-card"><Icon name="pulse"/><p className="eyebrow">02 / Timing & awareness</p><h3>When should I commit?</h3><p>Revisit what was visible before you pushed or peeked, and whether pausing could have revealed a threat.</p><p className="practice"><strong>What to practise</strong>Scan an approach from cover before advancing into open ground.</p></article>
+            <article className="panel learning-card"><Icon name="nodes"/><p className="eyebrow">03 / Retreat planning</p><h3>How do I get back safely?</h3><p>Look at whether your position left a covered exit, or forced you to turn while exposed.</p><p className="practice"><strong>What to practise</strong>Pick a retreat route before peeking so you can return to cover quickly.</p></article>
+          </div>
+          <article className="panel worked-example">
+            <div><p className="eyebrow">A concrete example / simulated replay</p><h3>At 00:09, you cross open ground.</h3><p>The demo shows an eastern contact with a clear line of sight to your vehicle. That is the evidence behind the recommendation to use the ridge for cover.</p><a className="btn ghost" href="#demo">Explore this example <Icon name="play" size={16}/></a></div>
+            <ol className="review-steps"><li><strong>Replay the evidence</strong><span>Jump to the exposed crossing and see the position that created the risk.</span></li><li><strong>Compare a possible alternative</strong><span>Take the longer western approach under cover. It may reduce exposure, but is not a guaranteed winning move.</span></li><li><strong>Take one goal into your next match</strong><span>Before crossing an open area, identify the nearest cover and your route back.</span></li></ol>
+          </article>
+          <aside className="scope-note"><Icon name="eye"/><p><strong>What can I use today?</strong> This website lets you explore a scripted replay with preset feedback. It does not yet import or analyse your matches. The planned engine would review footage after play; game support, accuracy, hardware requirements, and improvements in player performance have not been validated. Footage also cannot reliably reveal player intent or hidden information.</p></aside>
+        </section>
         <section id="demo" className="section wrap">
           <SectionTitle label="Replay lab" title="Read the match again.">Select an event in the simulated match to see the evidence and consider a different decision.</SectionTitle>
           <Demo/>
