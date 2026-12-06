@@ -1,7 +1,7 @@
 import { StrictMode, useEffect, useRef, useState, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { MotionConfig, motion, AnimatePresence } from 'motion/react'
-import { hardware, media, milestones, research, scenarios, stages } from './data'
+import { hardware, media, milestones, research, replay, stages } from './data'
 import './style.css'
 
 const paths: Record<string, ReactNode> = {
@@ -17,14 +17,13 @@ const paths: Record<string, ReactNode> = {
   menu: <path d="M3 6h18M3 12h18M3 18h18"/>,
   close: <path d="m6 6 12 12M18 6 6 18"/>,
   terminal: <path d="m4 6 6 6-6 6m9 0h7"/>,
-  search: <><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></>,
   shield: <path d="M12 22s7-3 7-10V5l-7-3-7 3v7c0 7 7 10 7 10Z"/>,
   check: <path d="m5 12 4 4L19 6"/>,
 }
 function Icon({ name, size = 20 }: { name: string; size?: number }) {
   return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>
 }
-const sections = ['Overview', 'Technology', 'Intelligence', 'Game Packs', 'Research', 'Roadmap']
+const sections = ['Overview', 'Technology', 'Intelligence', 'Research', 'Roadmap']
 const anchor = (name: string) => name.toLowerCase().replaceAll(' ', '-')
 const clock = (seconds: number) => '00:' + String(Math.floor(seconds)).padStart(2, '0')
 const sourceUrl = import.meta.env.VITE_REPOSITORY_URL as string | undefined
@@ -113,22 +112,16 @@ function SectionTitle({label, title, children}: {label: string; title: string; c
   </motion.header>
 }
 function Demo() {
-  const [scenarioIndex, setScenario] = useState(0)
   const [selected, setSelected] = useState(0)
   const [current, setCurrent] = useState(0)
   const [playing, setPlaying] = useState(false)
   const [error, setError] = useState(false)
   const [coaching, setCoaching] = useState(false)
   const video = useRef<HTMLVideoElement>(null)
-  const scenario = scenarios[scenarioIndex]
-  const event = scenario.events[selected]
+  const event = replay.events[selected]
   function seek(time: number) {
     if (video.current) video.current.currentTime = time
     setCurrent(time)
-  }
-  function selectScenario(index: number) {
-    if (index === scenarioIndex) return
-    setScenario(index); setSelected(0); setCurrent(0); setPlaying(false); setError(false); setCoaching(false)
   }
   async function togglePlayback() {
     const clip = video.current
@@ -140,12 +133,12 @@ function Demo() {
     }
   }
   return <div className="console">
-    <div className="console-toolbar"><span className="console-label"><i/> Replay console</span><div className="switch" aria-label="Demo scenario">{scenarios.map((item,i) => <button key={item.name} aria-pressed={scenarioIndex===i} onClick={()=>selectScenario(i)}>{item.name}</button>)}</div></div>
+    <div className="console-toolbar"><span className="console-label"><i/> Replay console</span></div>
     <div className="console-grid">
       <div className="console-player">
         <div className="footage">
-          <video key={scenario.file} ref={video} src={media(scenario.file + '.mp4')} poster={media(scenario.file + '.webp')} preload="none" muted playsInline onTimeUpdate={e=>setCurrent(e.currentTarget.currentTime)} onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onEnded={()=>setPlaying(false)} onError={()=>setError(true)} aria-label={scenario.name + ' schematic replay'}/>
-          <span className="film-label">{scenario.label} <span> / </span> SCHEMATIC REPLAY</span>
+          <video ref={video} src={media('armor.mp4')} poster={media('armor.webp')} preload="none" muted playsInline onTimeUpdate={e=>setCurrent(e.currentTarget.currentTime)} onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onEnded={()=>setPlaying(false)} onError={()=>setError(true)} aria-label="Simulated match replay"/>
+          <span className="film-label">SIMULATED MATCH <span> / </span> SCHEMATIC REPLAY</span>
           {current===0 && !error && <button className="play-overlay" aria-label="Play replay" onClick={togglePlayback}><Icon name="play"/></button>}
           {error && <p className="media-error" role="status">Playback is unavailable. The event analysis is still accessible below.</p>}
         </div>
@@ -154,11 +147,11 @@ function Demo() {
           <span className="timecode">{clock(current)} / 00:18</span>
           <input type="range" min="0" max="18" step=".1" value={current} onChange={e=>seek(Number(e.target.value))} aria-label="Replay position" aria-valuetext={clock(current)} style={{background:'linear-gradient(90deg, var(--accent) '+current/18*100+'%, #2b3046 '+current/18*100+'%)'}}/>
         </div>
-        <div className="event-list" aria-label="Replay timeline">{scenario.events.map((item,i)=><button key={item.name} aria-pressed={selected===i} onClick={()=>{setSelected(i);setCoaching(false);seek(item.time)}}><span>{clock(item.time)}</span>{item.name}</button>)}</div>
+        <div className="event-list" aria-label="Replay timeline">{replay.events.map((item,i)=><button key={item.name} aria-pressed={selected===i} onClick={()=>{setSelected(i);setCoaching(false);seek(item.time)}}><span>{clock(item.time)}</span>{item.name}</button>)}</div>
       </div>
       <article className="analysis-panel" aria-label="Event analysis">
         <p className="eyebrow"><Icon name="spark" size={16}/> Example analysis</p>
-        <AnimatePresence mode="wait"><motion.div key={scenario.file+selected} initial={{opacity:0,y:5}} animate={{opacity:1,y:0}} exit={{opacity:0}} transition={{duration:.15}}>
+        <AnimatePresence mode="wait"><motion.div key={selected} initial={{opacity:0,y:5}} animate={{opacity:1,y:0}} exit={{opacity:0}} transition={{duration:.15}}>
           <h3>{event.name}</h3><p>{event.evidence}</p>
           <div className="confidence"><span>Illustrative confidence</span><strong>{event.confidence}%</strong></div>
           <div className="confidence-track" role="meter" aria-label="Illustrative confidence" aria-valuenow={event.confidence} aria-valuemin={0} aria-valuemax={100}><motion.span initial={{width:0}} animate={{width:event.confidence+'%'}}/></div>
@@ -166,7 +159,7 @@ function Demo() {
           <button className="expand" aria-expanded={coaching} aria-controls="coaching-detail" onClick={()=>setCoaching(!coaching)}>Coaching recommendation <Icon name="chevron" size={16}/></button>
           {coaching && <div id="coaching-detail" className="coaching"><p>{event.advice}</p><p><strong>Alternative decision</strong><br/>{event.alternative}</p></div>}
         </motion.div></AnimatePresence>
-        <dl className="metrics" aria-label="Illustrative improvement against a sample baseline">{scenario.metrics.map(([label,value,baseline])=><div key={label}><dt>{label}</dt><dd><del aria-label={"Sample baseline " + baseline}>{baseline}</del><strong aria-label={"Sample follow-up " + value}>{value}</strong></dd></div>)}</dl>
+        <dl className="metrics" aria-label="Illustrative improvement against a sample baseline">{replay.metrics.map(([label,value,baseline])=><div key={label}><dt>{label}</dt><dd><del aria-label={"Sample baseline " + baseline}>{baseline}</del><strong aria-label={"Sample follow-up " + value}>{value}</strong></dd></div>)}</dl>
       </article>
     </div>
   </div>
@@ -192,8 +185,6 @@ function App() {
   const [intro,setIntro]=useState(()=> !matchMedia('(prefers-reduced-motion: reduce)').matches && !introWasSeen() && !location.hash)
   const [stage,setStage]=useState(0)
   const [device,setDevice]=useState(0)
-  const [query,setQuery]=useState('')
-  const [filter,setFilter]=useState('all')
   const [detail,setDetail]=useState<Detail|null>(null)
   const [focus,setFocus]=useState(false)
   const [constellation,setConstellation]=useState(false)
@@ -237,7 +228,6 @@ function App() {
     : <button className={className} onClick={openSource}><Icon name="source" size={16}/>{text}</button>
   const currentStage=stages[stage]
   const currentHardware=hardware[device]
-  const packs=scenarios.filter(item=>(filter==='all'||filter===item.file)&&[item.name,item.mechanics,item.features].some(text=>text.toLowerCase().includes(query.trim().toLowerCase())))
   return <MotionConfig reducedMotion="user">
     <Starfield/>
     {focus && <button className="btn ghost return-focus" ref={endFocus} onClick={()=>changeFocus(false)}>Exit focus mode <kbd>Esc</kbd></button>}
@@ -255,7 +245,7 @@ function App() {
       </header>
       <main id="main-content">
         <section id="overview" className={'hero '+(intro?'intro':'')}>
-          <div className="hero-scene" aria-hidden="true"><div className="hero-orbit"><span lang="zh">先机</span><Icon name="spark" size={27}/></div></div>
+          <div className="hero-scene" aria-hidden="true"><img src={media('xianji.webp')} alt="" fetchPriority="high"/></div>
           <div className="hero-inner wrap">
             <p className="hero-kicker"><span/> LOCAL GAMEPLAY INTELLIGENCE</p>
             <h1>Every match<br/>is a <em>lesson.</em></h1>
@@ -267,7 +257,7 @@ function App() {
           {intro && <button className="skip-intro" onClick={finishIntro}>Skip intro</button>}
         </section>
         <section id="demo" className="section wrap">
-          <SectionTitle label="Replay lab" title="Read the match again.">Explore two simulated match reviews. Select an event to see the evidence and consider a different decision.</SectionTitle>
+          <SectionTitle label="Replay lab" title="Read the match again.">Select an event in the simulated match to see the evidence and consider a different decision.</SectionTitle>
           <Demo/>
           <p className="fine demo-note">The footage, metrics and recommendations are illustrative. Game support and model performance are unverified.</p>
         </section>
@@ -283,22 +273,16 @@ function App() {
             <div className="panel privacy-panel"><Icon name="shield" size={27}/><h3>Local by design</h3><p>The proposed engine processes recordings on the same device after gameplay. Its design calls for bundled inference with zero paid AI tokens and zero Ollama setup.</p><button className="text-button" onClick={()=>setDetail({label:'Intelligence',title:'Privacy and local inference',text:'This website loads bundled schematic clips and collects no analytics. The proposed engine keeps recordings, frames and notes on-device. Post-match analysis is intended to keep inference work outside active play. The engine’s privacy and performance need validation once a runtime is available.'})}>How privacy works <Icon name="chevron" size={15}/></button></div>
           </div>
         </section>
-        <section id="game-packs" className="section wrap">
-          <SectionTitle label="Game packs" title="Every game has its own language.">A pack would define what to look for and what coaching advice makes sense in that game.</SectionTitle>
-          <div className="pack-tools"><label className="searchbox"><Icon name="search" size={17}/><input value={query} onChange={e=>setQuery(e.target.value)} aria-label="Search game packs" placeholder="Search game packs"/></label><label className="pack-filter"><span className="sr-only">Filter packs</span><select value={filter} onChange={e=>setFilter(e.target.value)}><option value="all">All game types</option><option value="armor">Armored combat</option><option value="pitch">Team sports</option></select><Icon name="chevron" size={15}/></label></div>
-          <div className="pack-grid">{packs.map(item=><details className="panel pack" key={item.file}><summary><img src={media(item.file+'.webp')} alt="" loading="lazy"/><div className="pack-heading"><div><p className="eyebrow">Proposed pack</p><h3>{item.name}</h3></div><Icon name="chevron"/></div></summary><div className="pack-body"><dl><div><dt>Mechanics</dt><dd>{item.mechanics}</dd></div><div><dt>Recognisable events</dt><dd>{item.events.map(event=>event.name).join(' · ')}</dd></div><div><dt>Example coaching and analysis</dt><dd>{item.features}</dd></div><div><dt>Contribute</dt><dd>{item.contribution}</dd></div></dl></div></details>)}</div>
-          {!packs.length && <p className="empty" role="status">No proposed packs match your search.</p>}
-        </section>
         <section id="research" className="section wrap">
           <SectionTitle label="Research" title="The research archive.">Design notes, evaluation plans and open questions for a local gameplay intelligence engine.</SectionTitle>
-          <div className="research-list">{research.map(item=><button key={item.name} onClick={()=>setDetail({label:item.type,title:item.name,text:item.text})}><span><small>{item.type}</small>{item.name}</span><Icon name="chevron" size={18}/></button>)}</div>
+          <div className="research-grid"><figure className="research-image"><img src={media('research.webp')} alt="Two anime characters in a snowfall under dim blue light" loading="lazy"/></figure><div className="research-list">{research.map(item=><button key={item.name} onClick={()=>setDetail({label:item.type,title:item.name,text:item.text})}><span><small>{item.type}</small>{item.name}</span><Icon name="chevron" size={18}/></button>)}</div></div>
         </section>
         <section id="roadmap" className="section wrap roadmap">
           <SectionTitle label="Roadmap" title="The path to a local engine.">Follow the working website and the milestones proposed for the engine.</SectionTitle>
           <div>{milestones.map(item=><details className="milestone" key={item.name}><summary><span>{item.name}</span><small>{item.status}</small><Icon name="chevron" size={17}/></summary><p>{item.text}</p></details>)}</div>
         </section>
       </main>
-      <footer><div className="wrap footer-inner"><a className="brand" href="#overview"><span className="brand-mark" lang="zh">先机</span><span>XIANJI</span></a><div className="footer-controls"><button className="icon-btn" aria-label="Project terminal" title="Project terminal" onClick={()=>setDetail({label:'Project terminal',title:'XIANJI / status',text:'$ xianji status\nwebsite: interactive prototype\nruntime: static, browser only\nscenarios: 2 illustrative replays\nengine: implementation unverified\nbenchmarks: awaiting evidence',terminal:true})}><Icon name="terminal" size={18}/></button><button className="icon-btn" ref={focusButton} aria-label="Focus mode" title="Focus mode" onClick={()=>changeFocus(true)}><Icon name="eye" size={18}/></button><button className="icon-btn" aria-label="Reveal constellation" title="Reveal constellation" aria-pressed={constellation} onClick={()=>setConstellation(!constellation)}><Icon name="spark" size={18}/></button></div></div></footer>
+      <footer><div className="wrap footer-inner"><a className="brand" href="#overview"><span className="brand-mark" lang="zh">先机</span><span>XIANJI</span></a><div className="footer-controls"><button className="icon-btn" aria-label="Project terminal" title="Project terminal" onClick={()=>setDetail({label:'Project terminal',title:'XIANJI / status',text:'$ xianji status\nwebsite: interactive prototype\nruntime: static, browser only\ndemo: schematic match replay\nengine: implementation unverified\nbenchmarks: awaiting evidence',terminal:true})}><Icon name="terminal" size={18}/></button><button className="icon-btn" ref={focusButton} aria-label="Focus mode" title="Focus mode" onClick={()=>changeFocus(true)}><Icon name="eye" size={18}/></button><button className="icon-btn" aria-label="Reveal constellation" title="Reveal constellation" aria-pressed={constellation} onClick={()=>setConstellation(!constellation)}><Icon name="spark" size={18}/></button></div></div></footer>
     </div>
     {constellation && <svg className="constellation" aria-hidden="true" viewBox="0 0 300 185"><path d="m12 132 53-47 67 28 42-65 59 16 48-48"/>{[[12,132],[65,85],[132,113],[174,48],[233,64],[281,16]].map(([x,y])=><circle key={x} cx={x} cy={y} r={x===174?4:2.6}/>)}</svg>}
     <DetailDialog detail={detail} close={()=>setDetail(null)}/>

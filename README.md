@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="public/media/xianji.webp" alt="The 先机 wordmark and an anime character against a starfield" width="920">
   <h1>XIANJI · 先机</h1>
   <p>Every match is a lesson.</p>
   <p><a href="https://keirimomiji.github.io/Xianji/"><strong>Open the Xianji website</strong></a> · <a href="#architecture">Architecture</a> · <a href="#development-status">Status</a> · <a href="#contributing">Contributing</a></p>
@@ -27,7 +28,7 @@ flowchart LR
 
 ## Development status
 
-The interactive website prototype is implemented. The two local schematic replays illustrate possible War Thunder and Illegal Soccer reviews. Engine implementation, game support, model selection, hardware requirements and benchmark results remain unverified.
+The interactive website prototype is implemented. The bundled schematic replay illustrates how a match review could work. Engine implementation, game support, model selection, hardware requirements and benchmark results remain unverified.
 
 ## Run the website locally
 
@@ -42,6 +43,8 @@ npm run build
 ## Publish on GitHub Pages
 
 The included workflow builds the site from the `main` branch. In your destination GitHub repository, enable **Settings → Pages → Source → GitHub Actions**, push this project to `main`, then follow the `github-pages` deployment. The workflow sets the source-code link automatically from the destination repository. The site's asset URLs are repository-relative. [GitHub Pages workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
+
+Before making the repository public, confirm the supplied artwork can be redistributed. The website package makes no license grant for those images.
 
 ## Contributing
 
