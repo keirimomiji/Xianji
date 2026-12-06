@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 28" width="920" height="28">
+  <defs>
+    <linearGradient id="orbit"><stop stop-color="#ad96e2" stop-opacity="0"/><stop offset=".5" stop-color="#af9fe4"/><stop offset="1" stop-color="#92d6e4" stop-opacity="0"/></linearGradient>
+  </defs>
+  <path d="M12 14h896" stroke="url(#orbit)" fill="none"/>
+  <path fill="#ad9ae3" d="M460 5c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9Z"/>
+  <circle cx="590" cy="14" r="2" fill="#b7e4ef"><animate attributeName="opacity" values=".35;1;.35" dur="5s" repeatCount="indefinite"/></circle>
+  <circle cx="326" cy="14" r="2.5" fill="#cab6fa"/>
+</svg>
